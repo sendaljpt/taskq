@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Due.js" as Due
 
@@ -21,7 +22,7 @@ Panel {
   readonly property int doneCount: tasks.length - openCount
   readonly property real now: hostWidget ? hostWidget.now : Date.now()
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // Open tasks soonest deadline first (no deadline last), then completed ones.
@@ -64,9 +65,9 @@ Panel {
   // Red under 2 hours (and overdue), yellow under 6 hours, green beyond.
   function dueColor(due) {
     var state = Due.status(due, root.now)
-    if (state === "overdue" || state === "urgent") return Color.urgent
-    if (state === "warning") return root.hostWidget ? root.hostWidget.yellow : Color.accent
-    return root.hostWidget ? root.hostWidget.green : Color.muted
+    if (state === "overdue" || state === "urgent") return Commons.Color.urgent
+    if (state === "warning") return root.hostWidget ? root.hostWidget.yellow : Commons.Color.accent
+    return root.hostWidget ? root.hostWidget.green : Commons.Color.muted
   }
 
   // Live read-out under the deadline field while typing.
@@ -128,7 +129,7 @@ Panel {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             text: root.tasks.length === 0 ? "" : root.doneCount + " / " + root.tasks.length + " done"
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: root.fontFamily
             font.pixelSize: Style.font.bodySmall
           }
@@ -154,7 +155,7 @@ Panel {
           bottomPadding: Style.space(6)
           horizontalAlignment: Text.AlignHCenter
           text: "Nothing to do. Enjoy your day!"
-          color: Color.muted
+          color: Commons.Color.muted
           font.family: root.fontFamily
           font.pixelSize: Style.font.body
         }
@@ -195,15 +196,15 @@ Panel {
               width: Style.space(14)
               height: width
               radius: Math.min(3, Style.cornerRadius)
-              color: row.modelData.done ? Color.accent : "transparent"
+              color: row.modelData.done ? Commons.Color.accent : "transparent"
               border.width: 1
-              border.color: row.modelData.done ? Color.accent : root.fg
+              border.color: row.modelData.done ? Commons.Color.accent : root.fg
 
               Text {
                 anchors.centerIn: parent
                 visible: row.modelData.done
                 text: "✓"
-                color: Color.background
+                color: Commons.Color.background
                 font.pixelSize: Style.font.caption
                 font.bold: true
               }
@@ -220,7 +221,7 @@ Panel {
               text: row.modelData.title
               wrapMode: Text.Wrap
               textFormat: Text.PlainText
-              color: row.modelData.done ? Color.muted : root.fg
+              color: row.modelData.done ? Commons.Color.muted : root.fg
               font.family: root.fontFamily
               font.pixelSize: Style.font.body
               font.strikeout: row.modelData.done
@@ -261,7 +262,7 @@ Panel {
                 leftPadding: Style.space(2)
                 text: root.duePreview(editField.text)
                 wrapMode: Text.Wrap
-                color: text.indexOf("Not understood") === 0 ? Color.urgent : Color.muted
+                color: text.indexOf("Not understood") === 0 ? Commons.Color.urgent : Commons.Color.muted
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -283,7 +284,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: row.hasDue && !row.modelData.done && !row.hovered
                 text: row.hasDue ? Due.countdown(row.modelData.due, root.now) : ""
-                color: row.hasDue ? root.dueColor(row.modelData.due) : Color.muted
+                color: row.hasDue ? root.dueColor(row.modelData.due) : Commons.Color.muted
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.bodySmall
               }
@@ -297,7 +298,7 @@ Panel {
 
                 Text {
                   text: "⏱"
-                  color: dueMouse.containsMouse ? Color.accent : Color.muted
+                  color: dueMouse.containsMouse ? Commons.Color.accent : Commons.Color.muted
                   font.pixelSize: Style.font.body
 
                   MouseArea {
@@ -312,7 +313,7 @@ Panel {
 
                 Text {
                   text: "✎"
-                  color: editMouse.containsMouse ? Color.accent : Color.muted
+                  color: editMouse.containsMouse ? Commons.Color.accent : Commons.Color.muted
                   font.pixelSize: Style.font.body
 
                   MouseArea {
@@ -327,7 +328,7 @@ Panel {
 
                 Text {
                   text: "✕"
-                  color: removeMouse.containsMouse ? Color.urgent : Color.muted
+                  color: removeMouse.containsMouse ? Commons.Color.urgent : Commons.Color.muted
                   font.pixelSize: Style.font.body
 
                   MouseArea {
@@ -349,7 +350,7 @@ Panel {
           visible: root.doneCount > 0
           anchors.right: parent.right
           text: "Clear completed"
-          color: clearMouse.containsMouse ? Color.accent : Color.muted
+          color: clearMouse.containsMouse ? Commons.Color.accent : Commons.Color.muted
           font.family: root.fontFamily
           font.pixelSize: Style.font.bodySmall
           font.underline: clearMouse.containsMouse
